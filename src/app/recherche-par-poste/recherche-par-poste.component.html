@@ -1,0 +1,41 @@
+
+<div class="container"> 
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4"> 
+        <label>Poste </label> 
+        <select class="form-control form-control-lg" id="idPoste" name="idPoste" [(ngModel)]="IdPoste"  (change)="onChange()">         
+            @for(pos of postes;track pos.idPoste)  
+            { 
+                <option value="{{pos.idPoste}}"> {{pos.nomPoste}}  </option> 
+            } 
+        </select>                      
+    </div> 
+
+
+    <div class="card shadow mb-4">                    
+      <div class="card-body">  
+       <table class="table table-striped"> 
+          <tr> <th>Id</th><th>Nom</th> <th>Salaire</th>  <th>Date</th> 
+<th>Poste</th></tr>           
+         @for (employe of employes; track employe.idEmploye) 
+           {   
+            <tbody> 
+              <tr> 
+                  <td>{{employe.idEmploye}}</td> 
+                 <td>{{employe.nomEmploye}}</td> 
+                 <td>{{employe.salaireEmploye}}</td> 
+                  <td>{{employe.dateEmploye | date:'dd/MM/yyyy'}}</td> 
+   
+                 @if(employe.poste){  
+                  <td>{{employe.poste.nomPoste}}</td>  } 
+                 @else { 
+                  <td>PAS DE POSTE</td> 
+                  } 
+  <!--  
+                 <td><a class="btn btn-danger" (click)="supprimerProduit(produit)">Supprimer</a></td>  <td><a class="btn btn-success" [routerLink]="['/updateProduit',produit.idProduit]">Modifier</a></td> --> 
+               </tr>                                     
+            </tbody> 
+           }    
+      </table> 
+      </div> 
+    </div> 
+  </div>  
